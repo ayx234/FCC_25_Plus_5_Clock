@@ -1,0 +1,21 @@
+/** @format */
+// Update the import directory to point to it‘s location within node_modules
+$bootstrap-icons-font-dir: "bootstrap-icons/font/fonts";
+
+// Import the Sass files as usual
+@import "bootstrap-icons/font/bootstrap-icons";
+
+/* My styles */
+
+.main-container {
+	min-width: 28rem; // 448px
+}
+
+.btn:active {
+	border-color: transparent !important;
+	// color: green !important;
+}
+
+.btn:disabled {
+	border-color: transparent !important;
+}
