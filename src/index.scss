@@ -2,18 +2,33 @@
 // Update the import directory to point to it‘s location within node_modules
 $bootstrap-icons-font-dir: "bootstrap-icons/font/fonts";
 
-// Import the Sass files as usual
+// Import the Sass files
 @import "bootstrap-icons/font/bootstrap-icons";
 
-/* My styles */
+/* --- My styles --- */
+/* Element styles */
 
+h1 {
+	font-size: 3rem;
+}
+
+/* Class styles */
 .main-container {
-	min-width: 28rem; // 448px
+	min-width: 21rem; /* 336px */
+	max-width: 50rem; /* 800px */
+}
+
+.d-flex > div > label {
+	width: max-content !important;
+}
+
+.btn {
+	color: inherit !important;
 }
 
 .btn:active {
 	border-color: transparent !important;
-	// color: green !important;
+	color: lime !important;
 }
 
 .btn:disabled {

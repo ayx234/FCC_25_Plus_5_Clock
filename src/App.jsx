@@ -120,22 +120,24 @@ export default function App() {
 
 	return (
 		<PageStructure>
-			<BreakControls
-				length={breakLength}
-				setLength={setBreakLength}
-				setSeconds={setBreakSeconds}
-				isRunning={isRunning}
-				onIncrement={handleIncrement}
-				onDecrement={handleDecrement}
-			/>
-			<SessionControls
-				length={sessionLength}
-				setLength={setSessionLength}
-				setSeconds={setSessionSeconds}
-				isRunning={isRunning}
-				onIncrement={handleIncrement}
-				onDecrement={handleDecrement}
-			/>
+			<div className="d-flex flex-wrap justify-content-around align-items-center">
+				<BreakControls
+					length={breakLength}
+					setLength={setBreakLength}
+					setSeconds={setBreakSeconds}
+					isRunning={isRunning}
+					onIncrement={handleIncrement}
+					onDecrement={handleDecrement}
+				/>
+				<SessionControls
+					length={sessionLength}
+					setLength={setSessionLength}
+					setSeconds={setSessionSeconds}
+					isRunning={isRunning}
+					onIncrement={handleIncrement}
+					onDecrement={handleDecrement}
+				/>
+			</div>
 			<TimerDisplay
 				mode={mode}
 				sessionTime={sessionTimeDisplay}
@@ -157,10 +159,13 @@ export default function App() {
 // Layout wrapper
 function PageStructure({ children }) {
 	return (
-		<div className="outer-container d-flex flex-column min-vh-100 min-vw-100 text-center fs-2">
+		<div className="outer-container d-flex flex-column min-vh-100 min-vw-100 text-center fs-1 fw-bold bg-dark text-white">
 			<h1 className="m-0 p-3">25 + 5 Clock</h1>
 			<div className="inner-container flex-fill d-flex justify-content-center align-items-center">
-				<div className="main-container bg-secondary w-50">
+				<div
+					className="main-container w-50 border border-3 rounded border-white p-2 bg-dark bg-gradient"
+					style={{ "--bs-bg-opacity": ".8" }}
+				>
 					{children}
 				</div>
 			</div>
@@ -178,7 +183,7 @@ function BreakControls({
 	onDecrement,
 }) {
 	return (
-		<div className="break-container d-inline-block w-50 bg-danger">
+		<div className="break-container m-3">
 			<label className="d-block" id="break-label">
 				Break Length
 			</label>
@@ -213,7 +218,7 @@ function SessionControls({
 	onDecrement,
 }) {
 	return (
-		<div className="session-container d-inline-block w-50">
+		<div className="session-container m-3">
 			<label className="d-block" id="session-label">
 				Session Length
 			</label>
@@ -248,11 +253,18 @@ function TimerDisplay({
 	onReset,
 }) {
 	return (
-		<div className="timer-container bg-info">
-			<label className="d-block" id="timer-label">
+		<div className="timer-container m-3">
+			<label
+				className="d-block"
+				id="timer-label"
+				style={{ color: isRunning ? "lime" : "inherit" }}
+			>
 				{mode}
 			</label>
-			<div id="time-left">
+			<div
+				id="time-left"
+				style={{ color: isRunning ? "lime" : "inherit" }}
+			>
 				{mode === "Session" ? sessionTime : breakTime}
 			</div>
 			<button
